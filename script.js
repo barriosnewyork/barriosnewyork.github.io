@@ -136,10 +136,10 @@ function about() {
 }
 
 // Set this to your verified Formspree endpoint, e.g. https://formspree.io/f/your-id.
-const contactEndpoint = '';
+const contactEndpoint = 'https://formspree.io/f/mkjbwjlg';
 function contact() {
   const social = `You can also reach me on ${external('https://www.instagram.com/daniel.b.barrios/', 'Instagram')} or ${external('https://x.com/pastelesaregood', 'X')}.`;
-  const form = contactEndpoint ? `<form class="contact-form" action="${esc(contactEndpoint)}" method="POST"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="7" required></textarea></label><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden><button type="submit">send message</button></form>` : '';
+  const form = contactEndpoint ? `<form class="contact-form" action="${esc(contactEndpoint)}" method="POST"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="7" required></textarea></label><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden><button type="submit">send message</button><p class="form-note" role="status" aria-live="polite"></p></form>` : '';
   return section('Contact', `<p class="intro">For literary inquiries, readings, interviews, and collaborations.</p>${form}<p class="form-note">${contactEndpoint ? social : 'Email correspondence is not yet available through this site. ' + social}</p>`);
 }
 
@@ -193,3 +193,31 @@ if (sessionStorage.getItem('entered') === 'yes') {
   entrance.classList.add('dismissed');
   render();
 }
+
+// Delegated listener supports the dynamically rendered Contact page.
+document.getElementById('view').addEventListener('submit', async event => {
+  const form = event.target;
+  if (!form.matches('form.contact-form')) return;
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('[role="status"]');
+  if (button.disabled) return;
+  const data = new FormData(form);
+  button.disabled = true;
+  button.textContent = 'sending…';
+  status.textContent = '';
+  try {
+    const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+    if (response.ok) {
+      form.reset();
+      status.textContent = 'Thank you. Your message has been sent.';
+    } else {
+      status.textContent = response.status === 429 ? 'Too many submissions. Please wait and try again.' : 'Your message could not be sent. Please try again or use the social links below.';
+    }
+  } catch (error) {
+    status.textContent = 'Unable to confirm delivery. Please check your connection and try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'send message';
+  }
+});
