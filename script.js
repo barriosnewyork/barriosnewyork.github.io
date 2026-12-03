@@ -14,7 +14,7 @@ const work = [
   ['Sugar Donuts', 'Viction Magazine', 'Inaugural Issue · forthcoming', 'poetry', 'https://victionmag.com/'],
   ['[Que] Dios Te Bendiga', 'Viction Magazine', 'Inaugural Issue · forthcoming', 'poetry', 'https://victionmag.com/'],
   ['[We] Niggas Don’t Smile in the Bronx', 'Viction Magazine', 'Inaugural Issue · forthcoming', 'poetry', 'https://victionmag.com/'],
-  ['Caribbean Sonnet', 'Latin@ Literatures', 'September 2026 · Issue 13', 'poetry', 'https://www.latinoliteratures.org/archives/2722'],
+  ['The Caribbean Sonnet', 'Latin@ Literatures', 'September 2026 · Issue 13', 'poetry', 'https://www.latinoliteratures.org/archives/2722'],
   ['Try to Stop Me, Werewolf Sonic', 'Naugatuck River Review', 'July 2026', 'poetry', 'https://naugatuckriverreview.org/buy/'],
   ['My Hispanic Characters Should Be Allowed to Speak', 'Assignment Magazine', 'January 2021', 'nonfiction', 'https://www.assignmentmag.com/onlineonly/my-hispanic-characters-should-be-allowed-to-speak', 'Reprinted in The B’K, Vol. 13, Issue 1 (2022)'],
   ["A Guide in the Jungle: A Writer's Letter to His Young Son", 'Assignment Magazine', '2021', 'nonfiction', 'https://www.assignmentmag.com/onlineonly/2021/3/31/a-guide-in-the-jungle-a-writers-letter-to-his-young-son']
@@ -23,7 +23,7 @@ const work = [
 const featured = [
   { title: 'Maestro, Hold On', img: 'pleiades.webp', description: 'Pleiades · Kinder/Crump Fiction Prize' },
   { title: 'The Sign of Peace', img: 'latino-book.webp', description: 'Latino Book Review · Fiction' },
-  { title: 'Caribbean Sonnet', img: 'sonnet.webp', description: 'Latin@ Literatures · Poetry' },
+  { title: 'The Caribbean Sonnet', img: 'sonnet.webp', description: 'Latin@ Literatures · Poetry' },
   { title: 'Our Injuries', img: 'injuries.webp', description: 'The August Drift & Dribble Miscellany · Fiction' }
 ];
 
@@ -33,48 +33,6 @@ const biography = `
   <p>barrios is the winner of <em>Pleiades</em> magazine’s 2025 Kinder/Crump Fiction Prize and <em>The Brooklyn Review</em>’s 2023 Fiction Contest, <em>This Time It’s Personal!</em> His writing has appeared in <em>Pleiades</em>, <em>The Brooklyn Review</em>, <em>Latino Book Review</em>, <em>Latin@ Literatures</em>, and elsewhere.</p>
   <p>He has received support through residencies and fellowships with PREE Writing Studio (Kingston, Jamaica), Abode Press (virtual), PERIPLUS (virtual), Under the Volcano (Tepoztlán, Mexico), Sundress Academy for the Arts (Knoxville, Tennessee), and the Martha’s Vineyard Institute of Creative Writing (virtual).</p>
 `;
-
-const fragment = `daniel barrios is interested in the small moments people survive: a haircut, a joke between brothers, a long silence at a kitchen table. He writes to understand those moments a little better. Most of the time he is somewhere between New York and the Caribbean, listening to the splishes and splashes of seagulls cackling while hovering over ferries along the Hudson and mermaids swirling foreshore during shimmering overcasted beaches in Borikén.`;
-
-const photoGallery = [
-  {
-    src: 'author-bw-clean.jpg',
-    alt: 'Black-and-white author portrait of daniel barrios leaning in a hallway wearing a tie.',
-    title: 'author portrait',
-    note: 'Black-and-white portrait.'
-  },
-  {
-    src: 'poets-passage.jpg',
-    alt: 'daniel barrios reading into a microphone at The Poet’s Passage in Viejo San Juan, Puerto Rico.',
-    title: 'reading at poet’s passage',
-    note: 'Open mic at The Poet’s Passage · Viejo San Juan, Puerto Rico.'
-  },
-  {
-    src: 'macaw-redacted.jpg',
-    alt: 'Scarlet macaw perched on a rail on a city street.',
-    title: 'macaw',
-    note: 'Puerto Rico.'
-  },
-  {
-    src: 'coqui.jpg',
-    alt: 'Small brown coquí frog on rough pavement.',
-    title: 'coquí',
-    note: 'Puerto Rico.'
-  },
-  {
-    src: 'market.jpg',
-    alt: 'Produce market display with plantains, avocados, roots, and other vegetables.',
-    title: 'market',
-    note: 'A Caribbean market palette.'
-  }
-];
-
-const news = [
-  ['Kinder/Crump Fiction Prize', 'Pleiades · September 2026', 'Read about the winning fiction piece “Maestro, Hold On.”', 'https://pleiadesmag.com/2025_fiction_prize_barrios/'],
-  ['Brooklyn Review — Judge’s Commentary', 'The Brooklyn Review · February 2024', 'Ernesto Mestre-Reed on “A Good Impression”: “a powerful lament about the transcendence we miss out on” when judging ourselves by others’ standards.', 'https://thebrooklynreview.com/2024/02/09/the-2023-brooklyn-review-short-story-prize-winners-this-time-its-personal/'],
-  ['Hostos interview', 'Hostos Community College · 2026', 'Interview and institutional feature.', 'https://www.instagram.com/p/DeJ_kABDVPF/'],
-  ['Abode Press literary reading', 'Recorded reading · begins at 39:24', 'Watch daniel’s portion of the Abode Press reading.', 'https://www.youtube.com/watch?v=waYggKya7CY&t=2364s']
-];
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,8 +56,8 @@ function home() {
     <div class="shell">
       <div class="home-hero hero-with-photo">
         <div>
-          <p class="intro">${esc(fragment)}</p>
-          <a class="arrow-link" href="#/about">read full biography</a>
+          <h1 class="page-title">daniel b. barrios</h1>
+          <p class="kicker">fiction · poetry · nonfiction</p>
         </div>
         <figure class="home-portrait-card">
           <img src="author-closeup.jpg" alt="Close portrait of daniel barrios wearing glasses and looking toward the camera." loading="lazy">
@@ -120,13 +78,6 @@ function home() {
           <a class="arrow-link" href="#/publications#poetry">view all poetry</a>
           <a class="arrow-link" href="#/publications#nonfiction">view all nonfiction</a>
         </div>
-      </section>
-      <div class="rule"></div>
-      <section>
-        <p class="kicker">what's happening</p>
-        <h2 class="section-title">News & updates</h2>
-        ${newsCards()}
-        <p style="margin-top:35px"><a class="arrow-link" href="#/news">see all updates</a></p>
       </section>
     </div>
   `;
@@ -152,19 +103,6 @@ function teaching() {
   return section('Teaching', `<h2 class="section-title">Academic appointments</h2>${jobs.map(x => `<article class="entry"><h3>${esc(x[0])}</h3><p class="meta">${esc(x[1])}</p></article>`).join('')}<div class="rule"></div><h2 class="section-title">Student reviews</h2><p class="intro">External student feedback on Rate My Professors.</p>${[['St. Paul’s School of Nursing', '2940908'], ['Hostos Community College', '3131206'], ['Kean University', '3134221']].map(x => `<article class="entry teaching-line"><h3>${esc(x[0])}</h3>${external('https://www.ratemyprofessors.com/professor/' + x[1], 'view profile')}</article>`).join('')}`);
 }
 
-function newsCards() {
-  return `<div class="news-grid">${news.map(n => `<article class="news-card"><p class="kicker">${esc(n[1])}</p><h3>${esc(n[0])}</h3><p class="meta">${esc(n[2])}</p>${external(n[3], 'view')}</article>`).join('')}</div>`;
-}
-
-function newsPage() {
-  return section('News & updates', `<p class="intro">Readings, interviews, publications, prizes, and dispatches from the writing life.</p><div class="rule"></div>${newsCards()}`);
-}
-
-function photoCard(photo, variant = '') {
-  const extra = variant ? ` ${variant}-photo-card` : '';
-  return `<article class="photo-card${extra}"><img src="${photo.src}" alt="${esc(photo.alt)}" loading="lazy"><div class="photo-copy"><h3>${esc(photo.title)}</h3><p class="meta">${esc(photo.note)}</p></div></article>`;
-}
-
 function about() {
   return section('About', `
     <div class="about-top">
@@ -176,6 +114,7 @@ function about() {
     <div class="rule"></div>
     <h2 class="section-title">Awards & honors</h2>
     <ul class="info-list">
+      <li>2026 Pushcart Prize Nomination — ${external("https://www.latinoliteratures.org/archives/2722", "“The Caribbean Sonnet”")}, nominated by <em>Latin@ Literatures</em></li>
       <li>2025 Kinder/Crump Fiction Prize — Winner, <em>Pleiades</em></li>
       <li>2023 Fiction Contest: This Time It’s Personal! — Winner, <em>The Brooklyn Review</em></li>
       <li>2025 EastOver Prize for Debut Short Story Collections — Finalist</li>
@@ -193,19 +132,18 @@ function about() {
       <li>Martha’s Vineyard Institute of Creative Writing — Virtual</li>
       <li>Southern New Hampshire University — Mountainview MFA program — Residency Scholarship</li>
     </ul>
-    <div class="rule"></div>
-    <h2 class="section-title">original photography</h2>
-    <div class="swipe-gallery" aria-label="Original photography gallery">
-      ${photoGallery.slice(1).map((p, i) => photoCard(p, i === 0 ? 'featured' : 'swipe')).join('')}
-    </div>
   `);
 }
 
+// Set this to your verified Formspree endpoint, e.g. https://formspree.io/f/your-id.
+const contactEndpoint = '';
 function contact() {
-  return section('Contact', `<p class="intro">For literary inquiries, readings, interviews, and collaborations.</p><div class="rule"></div><form class="contact-form" id="contactForm"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Subject<input name="subject" required></label><label>Message<textarea name="message" rows="7" required></textarea></label><button type="button" disabled title="Form delivery will be connected before publication">send message — coming soon</button></form><p class="form-note">This preview form is not connected to a message-delivery service yet. No messages are being collected. You can find me on ${external('https://www.instagram.com/daniel.b.barrios/', 'Instagram')} or ${external('https://x.com/pastelesaregood', 'X')}.</p>`);
+  const social = `You can also reach me on ${external('https://www.instagram.com/daniel.b.barrios/', 'Instagram')} or ${external('https://x.com/pastelesaregood', 'X')}.`;
+  const form = contactEndpoint ? `<form class="contact-form" action="${esc(contactEndpoint)}" method="POST"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="7" required></textarea></label><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden><button type="submit">send message</button></form>` : '';
+  return section('Contact', `<p class="intro">For literary inquiries, readings, interviews, and collaborations.</p>${form}<p class="form-note">${contactEndpoint ? social : 'Email correspondence is not yet available through this site. ' + social}</p>`);
 }
 
-const pages = { home, books, publications, teaching, news: newsPage, about, contact };
+const pages = { home, books, publications, teaching, about, contact };
 const site = document.getElementById('site');
 const entrance = document.getElementById('entrance');
 

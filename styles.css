@@ -58,14 +58,10 @@ main{min-height:68vh}
 .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:45px 30px}
 .featured-card img{width:100%;aspect-ratio:1.55/1;object-fit:cover;background:#e3ddce}
 .featured-card h3{font-family:'Libre Baskerville',Georgia,serif;font-size:1.55rem;line-height:1.4;margin:18px 0 7px;font-weight:400}
-.featured-card .meta,.entry .meta,.photo-copy .meta{color:var(--muted);font-size:.92rem;line-height:1.6}
+.featured-card .meta,.entry .meta{color:var(--muted);font-size:.92rem;line-height:1.6}
 .featured-card a.more{font-size:.78rem;display:inline-block;margin-top:12px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .link-strip{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px}
 
-.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.news-card{border-top:3px solid var(--green);background:#fff9ed;padding:24px;min-height:190px}
-.news-card h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;line-height:1.5}
-.news-card a{font-size:.82rem}
 
 .entry{padding:21px 0;border-bottom:1px solid var(--line)}
 .entry h3{font-family:'Libre Baskerville',Georgia,serif;font-size:1.14rem;font-weight:400;margin:0 0 8px;line-height:1.5}
@@ -97,27 +93,14 @@ main{min-height:68vh}
 .about-top{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:40px;align-items:start}
 .about-portrait-main{margin:0;background:#fff8eb;padding:14px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(70,56,30,.08)}
 .about-portrait-main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%}
-.swipe-gallery{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,32vw);gap:20px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
-.swipe-gallery::-webkit-scrollbar{height:10px}
-.swipe-gallery::-webkit-scrollbar-thumb{background:rgba(80,65,40,.28);border-radius:999px}
-.photo-card{background:#fff8eb;border:1px solid var(--line);scroll-snap-align:start}
-.photo-card img{width:100%;height:min(60vh,520px);object-fit:cover;object-position:center}
-.featured-photo-card{grid-column:auto}
-.featured-photo-card img{height:min(62vh,560px);object-fit:contain;object-position:center;background:#efe6d4}
-.swipe-photo-card img{height:min(52vh,430px)}
-.photo-copy{padding:16px 16px 18px}
-.photo-copy h3{font-family:'Libre Baskerville',Georgia,serif;font-size:1.25rem;font-weight:400;margin:0 0 8px;text-transform:lowercase}
 
 
-@media(max-width:900px){
-  .swipe-gallery{grid-auto-columns:minmax(250px,82vw)}
-  .featured-photo-card img,.swipe-photo-card img{height:auto;max-height:none;aspect-ratio:auto}
-}
+
 
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
 
 @media(max-width:900px){
-  .about-top,.home-hero,.featured-grid,.columns,.news-grid{grid-template-columns:1fr}
+  .about-top,.home-hero,.featured-grid,.columns{grid-template-columns:1fr}
   .about-portrait-main{max-width:440px}
 }
 
@@ -138,3 +121,11 @@ main{min-height:68vh}
 /* Keep the photographed rooster in view across screen sizes. */
 @media (min-aspect-ratio: 4/3){.entrance-photo{background-position:center,50% 42%,center}}
 @media (max-aspect-ratio: 3/4){.entrance-photo{background-position:center,47% 45%,center}}
+
+/* Minimal editorial layout */
+.home-hero{padding:10px 0 25px;align-items:center;grid-template-columns:1.2fr .8fr}
+.home-portrait-card,.about-portrait-main{padding:0;border:0;box-shadow:none;background:none}
+.home-portrait-card{max-width:340px;justify-self:end}
+.divider-accent{height:1px;background:var(--line)}
+.contact-form button{cursor:pointer}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr;gap:20px}.home-portrait-card{justify-self:start;max-width:260px}}
